@@ -40,8 +40,9 @@ class MainActivity : AppCompatActivity() {
         scrollView.addView(chatLayout)
 
         val welcome = TextView(this).apply {
-            text = "নমস্কার! আমি ADRI AI।\n"
-                + "আপনাকে কীভাবে সাহায্য করতে পারি?"
+            text = "নমস্কার! আমি ADRI AI\n" +
+                  "আপনাকে কীভাবে সাহায্য করতে পারি?"
+    
             textSize = 18f
             setTextColor(Color.DKGRAY)
             setPadding(12, 20, 12, 20)
