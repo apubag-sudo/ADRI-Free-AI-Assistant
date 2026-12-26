@@ -159,7 +159,11 @@ class RobotFaceView(context: android.content.Context) : View(context) {
     private var talking = false
 
     init {
-        setLayerType(View.LAYER_TYPE_SOFTWARE, null)
+        
+    setBackgroundColor(Color.LTGRAY)
+    
+    setLayerType(View.LAYER_TYPE_SOFTWARE, null)
+        
 
         ValueAnimator.ofFloat(0f, 1f).apply {
             duration = 1000
