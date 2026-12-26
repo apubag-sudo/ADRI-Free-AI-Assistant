@@ -37,13 +37,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         robotFace = RobotFaceView(this)
-                    root.addView(
-                      robotFace,
-                      LinearLayout.LayoutParams(
-                        -1,
-                        220
-                      )
-                    )
+                    
         scrollView = ScrollView(this)
 
         chatLayout = LinearLayout(this).apply {
