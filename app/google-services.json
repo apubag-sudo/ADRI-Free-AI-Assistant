@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "200653338438",
+    "project_id": "adri-ai-4c468",
+    "storage_bucket": "adri-ai-4c468.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:200653338438:android:08fd3227742ec60b1e1747",
+        "android_client_info": {
+          "package_name": "com.adri.companion"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCcIBg-Pf43j_PdMsw1aBJmop8l927JHD4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
