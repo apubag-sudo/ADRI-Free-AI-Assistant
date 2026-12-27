@@ -138,34 +138,45 @@ Firebase.appCheck.installAppCheckProviderFactory(
     }
 
     private fun dp(value: Int): Int {
-        return (value * resources.displayMetrics.density).toInt()
+   
+private fun sendMessage() {
+    val message = messageInput.text.toString().trim()
+
+    if (message.isEmpty()) {
+        Toast.makeText(this, "মেসেজ লিখুন", Toast.LENGTH_SHORT).show()
+        return
     }
 
-    private fun sendMessage() {
-        val message = messageInput.text.toString().trim()
+    addMessage("আপনি: $message")
+    messageInput.text.clear()
 
-        if (message.isEmpty()) {
-            Toast.makeText(
-                this,
-                "মেসেজ লিখুন",
-                Toast.LENGTH_SHORT
-            ).show()
-            return
+    lifecycleScope.launch {
+        try {
+            addMessage("ADRI AI: ভাবছি...")
+
+            val model = Firebase.ai(
+                backend = GenerativeBackend.googleAI()
+            ).generativeModel("gemini-4-hydrogen")
+
+            val response = model.generateContent(
+                "You are ADRI, a friendly bilingual AI assistant. " +
+                "Reply in Bengali when the user writes Bengali, " +
+                "and in English when the user writes English. " +
+                "User message: $message"
+            )
+
+            val reply = response.text
+                ?: "দুঃখিত, উত্তর পাওয়া যায়নি।"
+
+            addMessage("ADRI AI: $reply")
+            speakText(reply)
+
+        } catch (e: Exception) {
+            addMessage("ADRI AI Error: ${e.message}")
         }
-
-        addMessage("আপনি: $message")
-        messageInput.text.clear()
-
-        
-
-        val reply = "আপনার মেসেজ পেয়েছি। AI সার্ভার সংযোগ এখনো তৈরি করা হয়নি।"
-
-addMessage("ADRI AI: $reply")
-
-speakText(reply)
-
-        
     }
+}
+
 
     private fun addMessage(message: String) {
         val textView = TextView(this).apply {
