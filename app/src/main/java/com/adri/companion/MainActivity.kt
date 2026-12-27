@@ -11,16 +11,38 @@ import android.view.animation.LinearInterpolator
 import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
 import kotlin.math.*
+import android.speech.tts.TextToSpeech
+import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var chatLayout: LinearLayout
     private lateinit var messageInput: EditText
     private lateinit var scrollView: ScrollView
-    private lateinit var robotFace: RobotFaceView
+    private lateinit var avatar: ImageView
+    private lateinit var tts: TextToSpeech
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        tts = TextToSpeech(this) { status ->
+    if (status == TextToSpeech.SUCCESS) {
+        val result = tts.setLanguage(Locale("bn", "IN"))
+
+        if (result == TextToSpeech.LANG_MISSING_DATA ||
+            result == TextToSpeech.LANG_NOT_SUPPORTED) {
+            tts.language = Locale.US
+        }
+
+        tts.setSpeechRate(0.95f)
+        tts.setPitch(1.05f)
+    tts.setOnUtteranceProgressListener(
+    object : android.speech.tts.UtteranceProgressListener() {
+        override fun onStart(utteranceId: String?) {}
+        override fun onDone(utteranceId: String?) {}
+        override fun onError(utteranceId: String?) {}
+    }
+)
+
 
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -120,10 +142,11 @@ class MainActivity : AppCompatActivity() {
 
         robotFace.setTalking(true)
 
-        addMessage(
-            "ADRI AI: আপনার মেসেজ পেয়েছি। " +
-            "AI সার্ভার সংযোগ এখনো তৈরি করা হয়নি।"
-        )
+        val reply = "আপনার মেসেজ পেয়েছি। AI সার্ভার সংযোগ এখনো তৈরি করা হয়নি।"
+
+addMessage("ADRI AI: $reply")
+
+speakText(reply)
 
         robotFace.postDelayed({
             robotFace.setTalking(false)
@@ -144,7 +167,23 @@ class MainActivity : AppCompatActivity() {
             scrollView.fullScroll(ScrollView.FOCUS_DOWN)
         }
     }
-}
+
+       private fun speakText(text: String) {
+    val language = if (
+        text.any { it in '\u0980'..'\u09FF' }
+    ) Locale("bn", "IN") else Locale.US
+
+    val result = tts.setLanguage(language)
+
+    if (result >= TextToSpeech.LANG_AVAILABLE) {
+        tts.speak(
+            text,
+            TextToSpeech.QUEUE_FLUSH,
+            null,
+            "ADRI_VOICE"
+        )
+    }
+ }
 
 class RobotFaceView(context: android.content.Context) : View(context) {
 
