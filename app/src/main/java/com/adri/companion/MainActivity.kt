@@ -138,7 +138,9 @@ Firebase.appCheck.installAppCheckProviderFactory(
     }
 
     private fun dp(value: Int): Int {
-   
+    return (value * resources.displayMetrics.density).toInt()
+}
+
 private fun sendMessage() {
     val message = messageInput.text.toString().trim()
 
