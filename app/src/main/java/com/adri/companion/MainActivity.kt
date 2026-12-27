@@ -42,6 +42,7 @@ class MainActivity : AppCompatActivity() {
         override fun onError(utteranceId: String?) {}
     }
 )
+    }
 
 
         val root = LinearLayout(this).apply {
@@ -140,7 +141,7 @@ class MainActivity : AppCompatActivity() {
         addMessage("আপনি: $message")
         messageInput.text.clear()
 
-        robotFace.setTalking(true)
+        
 
         val reply = "আপনার মেসেজ পেয়েছি। AI সার্ভার সংযোগ এখনো তৈরি করা হয়নি।"
 
@@ -148,9 +149,7 @@ addMessage("ADRI AI: $reply")
 
 speakText(reply)
 
-        robotFace.postDelayed({
-            robotFace.setTalking(false)
-        }, 1200)
+        
     }
 
     private fun addMessage(message: String) {
