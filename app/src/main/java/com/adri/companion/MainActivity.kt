@@ -59,7 +59,11 @@ class MainActivity : AppCompatActivity() {
             setPadding(8, 12, 8, 12)
         }
 
-        robotFace = RobotFaceView(this)
+        avatar = ImageView(this).apply {
+    setImageResource(R.drawable.adri_avatar)
+    scaleType = ImageView.ScaleType.FIT_CENTER
+    contentDescription = "ADRI AI Avatar"
+}
                     
         scrollView = ScrollView(this)
 
@@ -106,11 +110,11 @@ class MainActivity : AppCompatActivity() {
         root.addView(title)
 
         root.addView(
-            robotFace,
-            LinearLayout.LayoutParams(
-                -1, dp(230)
-            )
-        )
+    avatar,
+    LinearLayout.LayoutParams(
+        -1, dp(230)
+    )
+)
 
         root.addView(
             scrollView,
