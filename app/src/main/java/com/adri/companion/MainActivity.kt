@@ -187,6 +187,6 @@ speakText(reply)
         )
     }
  }
-
+}
 
         
