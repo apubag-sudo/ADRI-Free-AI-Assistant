@@ -43,7 +43,7 @@ class MainActivity : AppCompatActivity() {
     }
 )
     }
-
+        }
 
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
