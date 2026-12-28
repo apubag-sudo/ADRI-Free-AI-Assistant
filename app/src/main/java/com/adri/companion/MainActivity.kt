@@ -18,7 +18,7 @@ import com.google.firebase.FirebaseApp
 import com.google.firebase.ai.ai
 import com.google.firebase.ai.type.GenerativeBackend
 import com.google.firebase.appcheck.FirebaseAppCheck
-import com.google.firebase.appcheck.debug.DebugAppCheckProviderFactory
+import com.google.firebase.appcheck.playintegrity.PlayIntegrityAppCheckProviderFactory
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 class MainActivity : AppCompatActivity() {
@@ -35,7 +35,7 @@ class MainActivity : AppCompatActivity() {
 
 FirebaseAppCheck.getInstance()
     .installAppCheckProviderFactory(
-        DebugAppCheckProviderFactory.getInstance()
+        PlayIntegrityAppCheckProviderFactory.getInstance()
     )
         tts = TextToSpeech(this) { status ->
     if (status == TextToSpeech.SUCCESS) {
