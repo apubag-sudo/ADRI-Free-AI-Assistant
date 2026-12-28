@@ -13,6 +13,7 @@ import androidx.appcompat.app.AppCompatActivity
 import kotlin.math.*
 import android.speech.tts.TextToSpeech
 import java.util.Locale
+import com.google.firebase.Firebase
 import com.google.firebase.FirebaseApp
 import com.google.firebase.ai.ai
 import com.google.firebase.ai.type.GenerativeBackend
