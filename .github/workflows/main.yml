@@ -25,11 +25,13 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.13'
-      - name: Show SHA-256
-        run: gradle :app:signingReport
-
+    
+        
       - name: Build APK
         run: gradle :app:assembleDebug
+        
+      - name: Show SHA-256
+        run: gradle :app:signingReport 
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
