@@ -13,10 +13,10 @@ import androidx.appcompat.app.AppCompatActivity
 import kotlin.math.*
 import android.speech.tts.TextToSpeech
 import java.util.Locale
-
-import com.google.firebase.Firebase
+import com.google.firebase.FirebaseApp
 import com.google.firebase.ai.ai
 import com.google.firebase.ai.type.GenerativeBackend
+import com.google.firebase.appcheck.FirebaseAppCheck
 import com.google.firebase.appcheck.debug.DebugAppCheckProviderFactory
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
@@ -30,11 +30,12 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        Firebase.initialize(context = this)
+        FirebaseApp.initializeApp(this)
 
-Firebase.appCheck.installAppCheckProviderFactory(
-    DebugAppCheckProviderFactory.getInstance()
-)
+FirebaseAppCheck.getInstance()
+    .installAppCheckProviderFactory(
+        DebugAppCheckProviderFactory.getInstance()
+    )
         tts = TextToSpeech(this) { status ->
     if (status == TextToSpeech.SUCCESS) {
         val result = tts.setLanguage(Locale("bn", "IN"))
@@ -158,7 +159,7 @@ private fun sendMessage() {
 
             val model = Firebase.ai(
                 backend = GenerativeBackend.googleAI()
-            ).generativeModel("gemini-4-hydrogen")
+            ).generativeModel("gemini-2.5-flash")
 
             val response = model.generateContent(
                 "You are ADRI, a friendly bilingual AI assistant. " +
